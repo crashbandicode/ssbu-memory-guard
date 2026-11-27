@@ -47,12 +47,46 @@ line, and the release build ran Training cleanly with the card's plugins.
 
 ## Install
 
-Tested on: Super Smash Bros. Ultimate 13.0.5 · Switch firmware 23.5.0 · Atmosphère 1.12.2
+**ssbu-memory-guard v0.2.0 · 2026-11-13** — For Smash players who want protection against specific memory faults.
 
-[Download 0.2.0](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/releases/tag/v0.2.0)
-(untested on hardware; [0.1.0](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/releases/tag/v0.1.0)
-is the previous release) and copy `libmemory_guard.nro` to
-`sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/`.
+### What you need
+
+| Thing | Upstream | Our fork | What the fork changes |
+| --- | --- | --- | --- |
+| Switch firmware | [23.5.0](https://en-americas-support.nintendo.com/app/answers/detail/a_id/22525) | — | — |
+| Atmosphère | [1.12.2](https://github.com/Atmosphere-NX/Atmosphere/releases/latest) | [Atmosphère fork](https://git.syntaxbyexample.com/intpa/atmosphere-ro-cleanup-p1) | Cleans up after a failed module load. |
+| Super Smash Bros. Ultimate | 13.0.5 | — | — |
+| Skyline | [latest](https://github.com/skyline-dev/skyline/releases/latest) | [Skyline fork](https://git.syntaxbyexample.com/intpa/skyline) | Protects the logging queue when multiple threads write. |
+
+### Install
+
+1. Fully close Smash. Open the [downloads for v0.2.0](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/releases/tag/v0.2.0).
+2. Copy `libmemory_guard.nro` to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libmemory_guard.nro`.
+3. Keep `SHA256SUMS.txt`, `manifest.json` on your computer for download verification. Restart Smash.
+
+**Update:** Replace the existing NRO in the same folder and restart Smash.
+
+**Uninstall:** Close Smash, remove the NRO from that folder, and restart Smash.
+
+### What changed
+
+| Feature | Change |
+| --- | --- |
+| [Memory refusal log](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/src/tag/v0.2.0/docs/HOW-IT-WORKS.md) | Records why the system refused a request for memory before the game stopped. |
+
+### Tested on
+
+| Feature | Hardware | Eden |
+| --- | --- | --- |
+| Memory refusal log | no | yes (diagnostic) |
+
+### Known limits
+
+- Repairs cover only the seven supported locations in Smash 13.0.5. The log is `sd:/ultimate/memory-guard/events.log`. [Details](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/src/tag/v0.2.0/docs/HOW-IT-WORKS.md).
+
+### Older releases
+
+- [v0.1.0](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/releases/tag/v0.1.0)
 
 ## Build
 
