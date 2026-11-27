@@ -13,7 +13,7 @@ bit becomes empty again, so the game takes its normal path. Anything it
 cannot put right is logged and left alone. It also records why the game's
 heap failed to give memory back when that failure makes the game abort.
 
-![Training keeps running after seven planted faults were repaired](docs/media/q03-training.gif)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/media/blob/b48718f604964d73b5e4df13816f9a6371c6f11b" aria-label="Training keeps running after seven planted faults were repaired" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/q03-training.mp4)
 
 *Eden, 2026-11-02, run q03: the card's 16 plugins, the tile cursor and this
 plugin's diagnostic build (`9aeca255`). A stray bit was planted once at each
