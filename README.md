@@ -13,12 +13,13 @@ bit becomes empty again, so the game takes its normal path. Anything it
 cannot put right is logged and left alone. It also records why the game's
 heap failed to give memory back when that failure makes the game abort.
 
-<video src="https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/media/blob/b48718f604964d73b5e4df13816f9a6371c6f11b" aria-label="Training keeps running after seven planted faults were repaired" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/q03-training.mp4)
+<video src="https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/media/blob/63e5b8657c76f747bd08f9a35b5ebeb68d895676" aria-label="Training with the plugin installed: a CPU-driven Mario fights a CPU Link" autoplay muted loop playsinline controls></video> [Open the clip](docs/media/q03-training.mp4)
 
-*Eden, 2026-11-02, run q03: the card's 16 plugins, the tile cursor and this
-plugin's diagnostic build (`9aeca255`). A stray bit was planted once at each
-of the seven places; each was repaired, and Training ran on with the CPU
-Pilot driving P1.*
+*Eden, 2026-11-28, run `filmx1-b2-yoga-2`: Training with release 0.2.0
+(`203ffd6f`) installed beside the test card's other plugins, the CPU Pilot
+driving P1. No fault is planted in this clip, so it shows the game running
+with the plugin installed, not a repair. The planted-fault test is in
+[docs/EVIDENCE.md](docs/EVIDENCE.md).*
 
 - **Only values the game would crash on.** A pointer the game can read is
   never touched.
