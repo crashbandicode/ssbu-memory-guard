@@ -1,0 +1,20 @@
+---
+---
+
+@import "{{ site.theme }}";
+
+.markdown-body video,
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.markdown-body > video {
+  display: block;
+  margin: 0 0 16px;
+}
+
+.markdown-body td video {
+  display: inline-block;
+  vertical-align: middle;
+}
