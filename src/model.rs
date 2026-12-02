@@ -763,6 +763,45 @@ mod tests {
     }
 
     #[test]
+    fn pane_walk_restores_the_crash_sentinel() {
+        // 2026-12-02 MainThread. Native compares the loaded link with pane + 0x20.
+        let pane = 0x33_a450_d700;
+        let sentinel = pane + 0x20;
+        let bad_link = 0x433_a450_d720;
+        assert_ne!(bad_link, sentinel);
+        let verdict = classify(bad_link, |address| address == sentinel);
+        assert_eq!(verdict, Verdict::Repair(sentinel));
+        assert_eq!(verdict.replacement(), Some(sentinel));
+    }
+
+    #[test]
+    fn pane_walk_sites_pin_the_loads_and_release_install_names() {
+        let release_names: Vec<_> = SITES
+            .iter()
+            .filter(|site| !site.diag_only)
+            .map(|site| site.name)
+            .collect();
+        assert_eq!(
+            release_names,
+            [
+                "dispatch_list", "component_get", "list_head", "list_next", "field_a8",
+                "rehash_head", "rehash_next", "abort_stub", "pane_child_head", "pane_child_next",
+            ]
+        );
+
+        for (name, at, slot, branch) in [
+            ("pane_child_head", 0x597a4, 0x28, 0x5400_0100),
+            ("pane_child_next", 0x597c0, 0x08, 0x54ff_ff41),
+        ] {
+            let site = by_name(name);
+            assert_eq!(site.offset, at);
+            assert_eq!(site.action, Action::LoadSlot { base: 20, index: None, offset: slot });
+            assert_eq!(site.stock()[..3], [ldr_imm(20, 20, u32::from(slot)), 0xeb16_029f, branch]);
+        }
+    }
+
+
+    #[test]
     fn each_site_holds_the_instruction_its_action_expects() {
         let site_word = |n: &str| by_name(n).stock()[0];
         assert_eq!(site_word("dispatch_list"), 0xeb1b_035f, "cmp x26, x27");
