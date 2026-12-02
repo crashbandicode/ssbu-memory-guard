@@ -213,7 +213,7 @@ pub mod hook {
     use std::sync::atomic::{AtomicU64, Ordering};
 
     /// Stubs: one per hooked site (memory_guard hooks up to this many).
-    pub const STUBS: usize = 10;
+    pub const STUBS: usize = 12;
 
     /// Where each stub jumps on to: the other plugin's handler at that site.
     static STUB_TARGETS: [AtomicU64; STUBS] = [const { AtomicU64::new(0) }; STUBS];
@@ -266,6 +266,8 @@ pub mod hook {
         7 => ssbu_chain_stub_7,
         8 => ssbu_chain_stub_8,
         9 => ssbu_chain_stub_9,
+        10 => ssbu_chain_stub_10,
+        11 => ssbu_chain_stub_11,
     );
 
     /// How a site ended up; the install line shows `<site>=<entry>/<outcome>`.

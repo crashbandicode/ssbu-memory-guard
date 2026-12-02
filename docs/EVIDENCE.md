@@ -41,6 +41,30 @@ and `0x38100` (the start of `component_get`'s relied-on window, not a hooked
 offset) as an unaligned 32-bit constant in `libimgui_smash.nro` and the
 Training Modpack.
 
+## Pane child-list walk (2026-12-02)
+
+At 20:18:25Z on hardware, `MainThread` faulted in
+`nn::ui2d::Pane::CalculateGlobalMatrix` (`main+0x59760`). Bit 42 was
+set on the valid link `0x33a450d720`, producing `0x433a450d720`. The
+13.0.5 executable has two loads that can read this link.
+
+| Site | Stock load |
+| --- | --- |
+| `pane_child_head` at `main+0x597a4` | `ldr x20, [x20, #0x28]` |
+| `pane_child_next` at `main+0x597c0` | `ldr x20, [x20, #8]` |
+
+Each load is followed by `cmp x20, x22`. The ring sentinel in `x22` is
+`pane+0x20`. Clearing bit 42 restores the reported link to that sentinel,
+so the original equality check ends the walk. Both sites apply the existing
+`LoadSlot` verdicts and compare-and-swap the native slot before the stock
+instruction reads it. Zero is not the ring sentinel.
+
+The site windows were read from the owned 13.0.5 main image and checked
+against its ELF view. The card scan found no competing offset reference at
+the two hook starts in the 2026-12-01 lineup archive or the crash-time
+TrainingRooms replacement. The hardware fault itself cannot be forced in
+Eden.
+
 ## Eden, 2026-11-02 (the Ally, the card's 16 plugins plus the tile cursor)
 
 Each run was scripted to boot the card's set with this plugin, go to

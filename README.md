@@ -5,11 +5,11 @@
 > review. Nothing is claimed beyond the dated tests cited below.
 
 A Skyline plugin for Super Smash Bros. Ultimate 13.0.5 (`libmemory_guard.nro`).
-Five crashes on the operator's Switch came from a pointer that had one stray
-bit. At the seven places in the game's code behind them, this plugin checks
+Six crash reports from the operator's Switch pinpointed a pointer with one
+stray bit. At the nine places in the game's code behind them, this plugin checks
 the pointer just before the game reads it and puts it back: a real address
 with one extra high bit loses that bit, and an empty pointer that gained one
-bit becomes empty again, so the game takes its normal path. Anything it
+bit becomes zero again. Anything it
 cannot put right is logged and left alone. It also records why the game's
 heap failed to give memory back when that failure makes the game abort.
 
@@ -23,9 +23,8 @@ with the plugin installed, not a repair. The planted-fault test is in
 
 - **Only values the game would crash on.** A pointer the game can read is
   never touched.
-- **Seven places,** from five crash reports on the card: the render
-  dispatcher's command-buffer list, a component getter, a list walk, a field
-  getter and a hash-table rehash.
+- **Nine places** across the render dispatcher's command-buffer list, a
+  component getter, two list walks, a field getter and a hash-table rehash.
 - **Refused memory releases:** when the system refuses to take memory back
   and the game aborts, the plugin first writes what the system answered.
 - **Guarded:** it changes nothing unless the game is 13.0.5, and it leaves
@@ -33,7 +32,7 @@ with the plugin installed, not a repair. The planted-fault test is in
 - **Cost:** 64 KiB of game memory, no heap use.
 
 **Tested** in Eden on 2026-11-02: planted stray bits were repaired at all
-seven places; without the repair, the same plants made the game read the
+seven original places; without the repair, the same plants made the game read the
 addresses two console crashes faulted on; a forced refusal was recorded; a
 LAN Online match ended with no desync. On the operator's Switch since
 2026-11-02: a card read on 2026-11-03 showed it installed at every place,
@@ -45,6 +44,11 @@ the game aborts on that (the console hang of 2026-11-13 ended there). It
 is **untested on hardware (Eden-tested only; installed on the card, not
 yet played)**. In Eden on 2026-11-13 a forced refusal was recorded as one
 line, and the release build ran Training cleanly with the card's plugins.
+
+**0.2.1** adds two guards to the child-list walk in
+`nn::ui2d::Pane::CalculateGlobalMatrix`. In the 2026-12-02 20:18:25Z
+`MainThread` crash, bit 42 was set on the valid link `0x33a450d720`.
+[Crash and site evidence](docs/EVIDENCE.md#pane-child-list-walk-2026-12-02).
 
 ## Install
 

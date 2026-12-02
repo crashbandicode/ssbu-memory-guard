@@ -2,7 +2,7 @@
 //! changed to, and the text of every line the plugin writes.
 //!
 //! The crashes behind each site are Atmosphère reports from the operator's
-//! card (Smash 13.0.5, read 2026-11-02). In each, a pointer the game read
+//! card (Smash 13.0.5, read 2026-11-02 and 2026-12-02). In each, a pointer the game read
 //! held one bit that should have been zero:
 //!
 //! | Site | Report | Value |
@@ -12,6 +12,7 @@
 //! | `list_head`, `list_next` | 2026-10-15 11:22, TaskWorker2 | empty, with bit 41 |
 //! | `field_a8` | 2026-10-06 12:37, MainThread | empty, with bit 25 |
 //! | `rehash_head`, `rehash_next` | 2026-10-23 15:24, TaskWorker2 | empty, with bit 28 |
+//! | `pane_child_head`, `pane_child_next` | 2026-12-02 20:18:25Z, MainThread | `0x33a450d720` with bit 42 |
 //!
 //! In every case the game was about to read through the pointer (after an
 //! "is it empty?" check the stray bit passed) and faulted. Each hook sits on
@@ -233,7 +234,7 @@ const ABORT_RELIED: [Relied; 3] = [
 ];
 
 /// Every site, in install order. Indices are the hook and stub numbers.
-pub const SITES: [Site; 10] = [
+pub const SITES: [Site; 12] = [
     Site {
         name: "dispatch_list",
         offset: 0x381_6814,
@@ -355,6 +356,31 @@ pub const SITES: [Site; 10] = [
         }],
         action: Action::ForceCommit,
         diag_only: true,
+    },
+    // The ordinary load still reads the slot and compares the link with the ring sentinel.
+    Site {
+        name: "pane_child_head",
+        offset: 0x5_97a4,
+        guard: guards::PANE_CHILD_HEAD.guard,
+        relied: &[],
+        action: Action::LoadSlot {
+            base: 20,
+            index: None,
+            offset: 0x28,
+        },
+        diag_only: false,
+    },
+    Site {
+        name: "pane_child_next",
+        offset: 0x5_97c0,
+        guard: guards::PANE_CHILD_NEXT.guard,
+        relied: &[],
+        action: Action::LoadSlot {
+            base: 20,
+            index: None,
+            offset: 8,
+        },
+        diag_only: false,
     },
 ];
 

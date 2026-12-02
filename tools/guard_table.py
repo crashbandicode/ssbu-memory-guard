@@ -18,6 +18,8 @@ OFFSETS = {
     "ABORT_STUB": 0x39C2654,         # ldr x17, [x16, #0x208] in abort's import stub
     "FREE_PAGES_FORCE": 0x37CAE1C,   # mov x1, x21 (diag only)
     "ALLOC_PAGES_FORCE": 0x37CA660,  # mov x1, x19 before bl AllocateMemoryPages (diag only)
+    "PANE_CHILD_HEAD": 0x597A4,      # ldr x20, [x20, #0x28]
+    "PANE_CHILD_NEXT": 0x597C0,      # ldr x20, [x20, #8]
     # relied-on windows
     "DISPATCH_LIST_RELIED": 0x38167E8,
     "COMPONENT_GET_RELIED": 0x38100,

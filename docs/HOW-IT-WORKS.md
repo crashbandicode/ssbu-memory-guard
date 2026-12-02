@@ -1,9 +1,7 @@
 # How it works
 
 2026-11-13, for 0.1.0 (`main` at `fd1b9a6`, the same source as tag `v0.1.0`),
-plus the 0.2.0 commit-side record (released as `v0.2.0` on 2026-11-13 and
-installed on the card; untested on hardware, not yet played).
-Moved here from the README; each point names the code it describes.
+with updates for 0.2.0 on 2026-11-13 and 0.2.1 on 2026-12-02.
 
 ## The rule
 
@@ -24,12 +22,17 @@ A value the game can read through is never changed.
 
 ## The sites
 
-Seven pointer sites, each the instruction that loads the pointer (the slot is
-checked and repaired before the load), plus `abort_stub` (`model::SITES`):
-`dispatch_list` `0x3816814`, `component_get` `0x3810c`, `list_head`
-`0x37783b0`, `list_next` `0x37783bc`, `field_a8` `0x59860`, `rehash_head`
-`0x391756c`, `rehash_next` `0x391758c`, `abort_stub` `0x39c2654`. The
-diagnostic build adds `free_pages_force` `0x37cae1c`.
+Nine pointer sites check the value before the game reads through it
+(`model::SITES`). They cover `dispatch_list` `0x3816814`, `component_get`
+`0x3810c`, `list_head` `0x37783b0`, `list_next` `0x37783bc`, `field_a8`
+`0x59860`, `rehash_head` `0x391756c`, `rehash_next` `0x391758c`,
+`pane_child_head` `0x597a4` and `pane_child_next` `0x597c0`. The release also
+hooks `abort_stub` `0x39c2654`. The diagnostic build can add
+`free_pages_force` `0x37cae1c` and `alloc_pages_force` `0x37ca660`.
+
+The pane sites compare-and-swap the original slot under the existing rule.
+The game's load then reads the slot and compares it with a sentinel at
+`pane+0x20`. Zero is not the ring sentinel.
 
 - **Guards:** nothing is installed unless the game reports 13.0.5. Each site
   and each window of instructions a hook relies on is compared, 64 bytes at
