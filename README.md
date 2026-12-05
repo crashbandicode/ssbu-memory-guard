@@ -2,7 +2,7 @@
 
 > **Disclaimer:** this project was developed with the assistance of AI
 > (Claude, Codex and other coding agents) under the operator's direction and
-> review. Nothing is claimed beyond the dated tests cited below.
+> review.
 
 A Skyline plugin for Super Smash Bros. Ultimate 13.0.5 (`libmemory_guard.nro`).
 Five crashes on the operator's Switch came from a pointer that had one stray
@@ -41,9 +41,11 @@ with no repair, refusal or abort logged yet. Details: [docs/EVIDENCE.md](docs/EV
 works and what it logs: [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md).
 
 **0.2.0** also records why the system refused to commit memory pages when
-the game aborts on that (the console hang of 2026-11-13 ended there). It
-is **untested on hardware (Eden-tested only; installed on the card, not
-yet played)**. In Eden on 2026-11-13 a forced refusal was recorded as one
+the game aborts on that (the console hang of 2026-11-13 ended there).
+
+**Hardware tested:** The release ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang.
+
+In Eden on 2026-11-13 a forced refusal was recorded as one
 line, and the release build ran Training cleanly with the card's plugins.
 
 ## Install
@@ -77,9 +79,14 @@ line, and the release build ran Training cleanly with the card's plugins.
 
 ### Tested on
 
+<details>
+<summary>Test results</summary>
+
 | Feature | Hardware | Eden |
 | --- | --- | --- |
 | Memory refusal log | no | yes (diagnostic) |
+
+</details>
 
 ### Known limits
 

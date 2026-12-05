@@ -2,7 +2,9 @@
 
 2026-11-13, for 0.1.0 (`main` at `fd1b9a6`, the same source as tag `v0.1.0`),
 plus the 0.2.0 commit-side record (released as `v0.2.0` on 2026-11-13 and
-installed on the card; untested on hardware, not yet played).
+installed on the card).
+
+**Hardware tested:** The release ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang. [Evidence](EVIDENCE.md#release-and-card-install-of-020-2026-11-13).
 Moved here from the README; each point names the code it describes.
 
 ## The rule

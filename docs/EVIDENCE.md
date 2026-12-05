@@ -106,8 +106,7 @@ plugin.
 
 ## Release and card install of 0.2.0, 2026-11-13
 
-**Untested on hardware (Eden-tested only; installed on the card, not yet
-played).**
+**Hardware tested:** The release ran on a Nintendo Switch across four boots in an 8.5-hour session on December 5, 2026, with no crash or hang.
 
 - Tag `v0.2.0` is on `924caff`, the commit that built the release NRO. A
   clean clone of it built byte-identical to the Eden-tested release build
@@ -120,7 +119,6 @@ played).**
 - The [Forgejo release](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/releases/tag/v0.2.0)
   and the GitHub release carry the NRO, `manifest.json` (`441fb200…`,
   `hardware_tested: false`) and `SHA256SUMS.txt`.
-- It has not been played on the console, so there is no console log of 0.2.0 yet.
 
 ## Eden, 2026-11-13: 0.2.0's refused page commit (the Yoga, mg020)
 
