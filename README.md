@@ -51,6 +51,8 @@ line, and the release build ran Training cleanly with the card's plugins.
 
 ## Install
 
+**v0.2.1** (2026-12-29) is the current release. Maintenance release: rebuilt with a repaired Switch toolchain. It fixes a memory error that could cause crashes; nothing else changed. It behaves as v0.2.0, described below. Tested in Eden, not yet on a Switch. [Download](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/releases/tag/v0.2.1)
+
 **ssbu-memory-guard v0.2.0 · 2026-11-13** — For Smash players who want protection against specific memory faults.
 
 ### What you need
@@ -64,7 +66,7 @@ line, and the release build ran Training cleanly with the card's plugins.
 
 ### Install
 
-1. Fully close Smash. Open the [downloads for v0.2.0](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/releases/tag/v0.2.0).
+1. Fully close Smash. Open the [downloads for v0.2.1](https://git.syntaxbyexample.com/intpa/ssbu-memory-guard/releases/tag/v0.2.1).
 2. Copy `libmemory_guard.nro` to `sd:/atmosphere/contents/01006A800016E000/romfs/skyline/plugins/libmemory_guard.nro`.
 3. Keep `SHA256SUMS.txt`, `manifest.json` on your computer for download verification. Restart Smash.
 
